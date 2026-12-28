@@ -1,0 +1,82 @@
+# Regenerate with: ./build.sh gen   (xcodegen). The team and bundle ID come from signing.env.
+name: DotPhone
+options:
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    DEVELOPMENT_TEAM: ${DOT_TEAM_ID}
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "6.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    # No separate debug dylib: it adds launch time, and launch time is one of the measurements.
+    ENABLE_DEBUG_DYLIB: NO
+targets:
+  DotPhone:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ${DOT_BUNDLE_ID}
+        PRODUCT_NAME: DotPhone
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Set per target: the project-level value is overridden by the target default "1,2".
+        TARGETED_DEVICE_FAMILY: "1"
+        # DOT_APP switches the shared button intents from "declaration only" to "does the work".
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DOT_APP"
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Dot Phone
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSMicrophoneUsageDescription: Records the voice note you start with the Action Button.
+        NSSupportsLiveActivities: true
+        # Heartbeat updates every few seconds would otherwise run into the update budget.
+        NSSupportsLiveActivitiesFrequentUpdates: true
+        # Mode d only (location keep-alive experiment). No position is logged or stored.
+        NSLocationWhenInUseUsageDescription: Only used by experiment mode d, to keep the app running while it waits for Dot's answer. No position is stored.
+        NSLocationAlwaysAndWhenInUseUsageDescription: Only used by experiment mode d, to keep the app running in the background while it waits for Dot's answer. No position is stored.
+        # audio: recording, and mode e (silent playback). location: mode d.
+        UIBackgroundModes: [audio, location]
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    dependencies:
+      - target: DotPhoneLiveActivity
+  DotPhoneLiveActivity:
+    type: app-extension
+    platform: iOS
+    sources:
+      - LiveActivity
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ${DOT_BUNDLE_ID}.LiveActivity
+        PRODUCT_NAME: DotPhoneLiveActivity
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: LiveActivity/Info.plist
+      properties:
+        CFBundleDisplayName: Dot Phone
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+schemes:
+  DotPhone:
+    build:
+      targets:
+        DotPhone: all
+        DotPhoneLiveActivity: all
+    run:
+      config: Debug

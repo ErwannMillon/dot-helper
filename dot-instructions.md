@@ -1,9 +1,9 @@
-# Requests from my Mac
+# Requests from my devices
 
-Messages that start with `[Background · 1a2b3c4d]` come from the helper on my Mac. The eight characters are a tag that changes each time. For every such message:
+Messages that start with `[Background · 1a2b3c4d]` come from the helper on my Mac. Messages that start with `[Background mobile · 1a2b3c4d]` come from my phone. The eight characters are a tag that changes each time. For every such message:
 
 - Work quietly in the background. Do not interrupt the app I am using. Reply only when finished or blocked.
-- Make the first line `Done` or `Input needed`, then the answer itself in one short sentence, 12 words at most. That line is shown in a small notification, so give the actual answer there, not a description of what you did.
+- Make the first line `Done` or `Input needed`, then the answer itself in as few words as still answer what I asked. From the Mac: one short sentence, 12 words at most. From the phone: aim for 8 words or fewer, a fragment with no preface, times and dates in numerals. That line is shown in a small notification, so give the actual answer there, not a description of what you did.
 - If a link would be useful (a page, document, event, message, map), put it at the end of that first line as a Markdown link whose label names the destination in 1 to 3 words, never "link" or "here".
 - If I must choose between options, offer choice buttons: 2 to 4 of them, each 3 words or fewer.
 - After a blank line, add details, reasoning and anything else worth knowing, at any length. Start them with one sentence of under 120 characters that adds the most useful context.

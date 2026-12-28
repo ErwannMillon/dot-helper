@@ -158,7 +158,7 @@ extension Message {
         return rows.filter { $0.mine && $0.date <= date }.max { $0.date < $1.date }
     }
 
-    // Only answers to what this Mac sent pop up here. A request from another device, or
+    // Only answers to what this Mac sent pop up here. A request from the phone, or
     // something typed straight to Dot, is answered where it was asked.
     func fromHelper(in rows: [Message]) -> Bool {
         guard let first = origin(in: rows)?.text.prefix(while: { !$0.isNewline }) else { return false }

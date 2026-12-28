@@ -1,0 +1,5 @@
+.build/
+DotPhone.xcodeproj/
+__pycache__/
+signing.env
+*.shortcut

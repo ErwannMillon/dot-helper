@@ -2,9 +2,11 @@
 
 A small macOS app for sending voice notes to your OpenAI Dot without leaving the app you are in. Double-tap right Shift, talk, attach your screen if it helps, and send. The answer comes back as a card at the edge of the screen.
 
-> **This is a personal tool, not a product.** I built it for my own Mac and I'm sharing the code as it is. It is a little hacky, needs some manual setup, and depends on several other apps. There is no installer, no signed download and no support. It also talks to a private ChatGPT API that can change or stop working at any time. Read the code before you run it with your account.
+There is an iPhone version too, in [phone/](phone/README.md). It uses the Action Button and shows the answer in the Dynamic Island. Each works without the other.
 
-## What it does
+> **This is a personal tool, not a product.** I built it for my own Mac and iPhone, and I'm sharing the code as it is. It is a little hacky, needs some manual setup, and depends on several other apps. There is no installer, no signed download and no support. It also talks to a private ChatGPT API that can change or stop working at any time. Read the code before you run it with your account.
+
+## What the Mac app does
 
 | Gesture | What happens |
 | --- | --- |
@@ -21,7 +23,7 @@ A small macOS app for sending voice notes to your OpenAI Dot without leaving the
 
 It also has focus sessions, described [below](#focus-sessions).
 
-## What you need
+## What you need on the Mac
 
 - macOS 14 or later, and Xcode to build it
 - A ChatGPT account with a primary Dot, and the ChatGPT desktop app
@@ -29,7 +31,7 @@ It also has focus sessions, described [below](#focus-sessions).
 - [Wispr Flow](https://wisprflow.ai), signed in. It does the dictation.
 - [BetterTouchTool](https://folivora.ai). It provides the double tap and cancels Flow.
 
-## Setup
+## Mac setup
 
 1. Put this folder where you want to keep it, then build:
 
@@ -89,12 +91,16 @@ When a session ends, the helper sends Dot a short record of it, including the re
 
 ## Development
 
-It is plain Swift with no package dependencies.
+The Mac app is plain Swift with no package dependencies.
 
 | Command | What it does |
 | --- | --- |
 | `bash build.sh test` | Runs the offline tests. |
 | `bash build.sh check` | Checks that your Dot can be reached. Read-only, and prints no message text. |
-| `bash build.sh respect` | Checks that Dot follows the instructions. **Sends four real messages to your Dot.** |
+| `bash build.sh respect` | Checks that Dot follows the instructions. **Sends five real messages to your Dot.** |
 | `bash build.sh preview` | Draws the recording bar and cards to `dist/preview.png`. |
 | `bash build.sh focus-preview` | Draws the focus screens to `dist/focus-preview-*.png`. |
+
+## License
+
+[Apache 2.0](LICENSE). You can use, change and share the code, including commercially, as long as you keep the license and copyright notices. It comes with no warranty.

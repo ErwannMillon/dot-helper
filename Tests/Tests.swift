@@ -114,7 +114,7 @@ import Foundation
         let plain = Note(text: "x")
         precondition(plain.body == "[Background · \(plain.tag)]\n\nx")
         let rules = try String(contentsOfFile: "dot-instructions.md", encoding: .utf8)
-        for phrase in ["[Background · ", "Done", "Input needed", "choice buttons", "focus: 45 min | ", "focus: end", "[Background focus check · ", "ALLOW", "DENY"] {
+        for phrase in ["[Background · ", "[Background mobile · ", "Done", "Input needed", "choice buttons", "focus: 45 min | ", "focus: end", "[Background focus check · ", "ALLOW", "DENY"] {
             precondition(rules.contains(phrase), phrase)
         }
         print("Passed contextual choices, lists, carousels, cards,  private-room validation, sender filtering, captions, reply attribution, action list and notification checks.")

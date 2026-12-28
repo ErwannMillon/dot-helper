@@ -1,7 +1,7 @@
 import Foundation
-// Sends Dot real messages in the bare form the helper uses and checks that each reply
+// Sends Dot real messages in the bare form the helpers use and checks that each reply
 // follows dot-instructions.md. Run after pasting that file into Dot's custom
-// instructions: `bash build.sh respect`. It posts four short messages to your Dot.
+// instructions: `bash build.sh respect`. It posts five short messages to your Dot.
 @main struct Respect {
     static let dot = DotService()
 
@@ -47,6 +47,13 @@ import Foundation
             check("ends with the tag", line.tagged, reply ?? "")
             check("first line is 12 words or fewer (\(line.words))", line.status && line.words <= 12, reply ?? "")
             check("gives the answer on the first line", (reply ?? "").prefix(while: { !$0.isNewline }).contains("51"), reply ?? "")
+
+            print("Phone request")
+            (tag, reply) = try await ask { "[Background mobile · \($0)]\n\nWhat is the capital of Australia?" }
+            line = headline(reply ?? "", tag: tag)
+            check("starts with Done or Input needed", line.status, reply ?? "")
+            check("ends with the tag", line.tagged, reply ?? "")
+            check("first line is 8 words or fewer (\(line.words))", line.status && line.words <= 8, reply ?? "")
 
             print("Focus session request")
             (tag, reply) = try await ask { "[Background · \($0)]\n\nThis is only a test of your reply format: answer as if starting a focus session, 25 minutes on writing the quarterly update, with Chrome and Obsidian." }
