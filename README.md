@@ -1,8 +1,14 @@
 # Dot Helper
 
-A small macOS app for sending voice notes to your OpenAI Dot without leaving the app you are in. Double-tap right Shift, talk, attach your screen if it helps, and send. The answer comes back as a card at the edge of the screen.
+i constantly have ideas i want to pass to an agent but i hate context switching.
 
-There is an iPhone version too, in [phone/](phone/README.md). It uses the Action Button and shows the answer in the Dynamic Island. Each works without the other.
+I built a wrapper for openai dot. It lets me fire off a voice note from anywhere, attach my screen as context, and send it without switching.
+
+I use this all the time if I have an idea while i'm in the middle of work, or if I see something interesting that I want to capture quickly. really, this is what siri should be.
+
+It makes sense that no ai product has built this workflow on iphone because it requires hacky workarounds that wouldn't get approved on app store. But i'm pretty mindblown that openai hasn't built an interaction that lets you do this on mac. all of their chatgpt shortcuts require some kind of context switch (appshots, opening a voice session, opening a window that starts transcribing all open new windows)
+
+This folder is the Mac app. The iPhone app is in [phone/](phone/README.md). It uses the Action Button and shows the answer in the Dynamic Island. Each works without the other.
 
 > **This is a personal tool, not a product.** I built it for my own Mac and iPhone, and I'm sharing the code as it is. It is a little hacky, needs some manual setup, and depends on several other apps. There is no installer, no signed download and no support. It also talks to a private ChatGPT API that can change or stop working at any time. Read the code before you run it with your account.
 
