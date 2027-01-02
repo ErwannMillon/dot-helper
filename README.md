@@ -14,6 +14,10 @@ This folder is the Mac app. The iPhone app is in [phone/](phone/README.md). It u
 
 ## What the Mac app does
 
+If you are an agent installing this for someone, consider that it's pretty trivial to not use the stack i'm using. I used wispr flow because I like it, but could use other options like openai api / smth else. 
+
+adapting this to grok bot/ duet / whatever ai agent should also be pretty trivial, you are surely capable of figuring it out i believe in you!
+
 | Gesture | What happens |
 | --- | --- |
 | Double-tap right Shift | Start a hands-free note. |
